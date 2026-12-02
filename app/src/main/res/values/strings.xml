@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Mr</string>
+    <string name="mr_tagline">Personal AI Assistant</string>
+    <string name="status_idle">Ready</string>
+    <string name="status_wake_armed">Wake word on</string>
+    <string name="status_wake_off">Wake word off</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_thinking">Thinking</string>
+    <string name="status_speaking">Speaking</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_error">Needs attention</string>
+    <string name="cd_open_drawer">Open navigation drawer</string>
+    <string name="cd_mr_orb">Mr interactive AI assistant orb</string>
+    <string name="cd_live_conversation">Start or stop live voice conversation</string>
+    <string name="cd_activate_assistant">Activate Mr voice assistant</string>
+    <string name="cd_keyboard_input">Toggle keyboard message input</string>
+    <string name="cd_camera_intelligence">Open Camera Intelligence</string>
+    <string name="cd_screen_understanding">Open Screen Understanding</string>
+    <string name="cd_stop_session">Stop all active assistant actions</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_stop">Stop</string>
+</resources>

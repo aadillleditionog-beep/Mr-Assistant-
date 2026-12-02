@@ -1,0 +1,408 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal profile and assistant preferences for a Mr user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's preferred name (e.g., Adil)."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's Google account email."
+        },
+        "addressStyle": {
+          "type": "string",
+          "enum": ["Sir", "Madam", "Name", "None"],
+          "description": "How Mr addresses the user."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["Hinglish", "Hindi", "English"],
+          "description": "Primary voice and text response language."
+        },
+        "hinglishScript": {
+          "type": "string",
+          "enum": ["Devanagari", "Roman"],
+          "description": "Preferred display script for Hindi/Hinglish replies."
+        },
+        "proactivityLevel": {
+          "type": "string",
+          "enum": ["OFF", "LOW", "NORMAL"],
+          "description": "Proactive suggestions frequency."
+        },
+        "aiModelTier": {
+          "type": "string",
+          "enum": ["AUTO", "FAST", "DEEP"],
+          "description": "Selected Gemini reasoning mode."
+        },
+        "privacyMode": {
+          "type": "boolean",
+          "description": "When true, minimizes cloud memory and vision analysis."
+        },
+        "fairPlayEnabled": {
+          "type": "boolean",
+          "description": "When true, keeps gaming coach strictly fair-play compliant."
+        },
+        "orbPreset": {
+          "type": "string",
+          "description": "Saved MrOrb visual preset name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "addressStyle",
+        "preferredLanguage",
+        "proactivityLevel",
+        "privacyMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved long-term memory entry across Mr memory categories.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "PERSONAL_PREFERENCES",
+            "CONVERSATION_CONTEXT",
+            "USER_GOALS",
+            "DAILY_ROUTINE",
+            "ONGOING_PROJECTS",
+            "PENDING_TASKS",
+            "COMPLETED_TASKS",
+            "LEARNING_PREFERENCES",
+            "LONG_TERM_CONTEXT",
+            "USER_FEEDBACK"
+          ],
+          "description": "Structured category for retrieval and filtering."
+        },
+        "text": {
+          "type": "string",
+          "description": "The user-approved memory fact."
+        },
+        "source": {
+          "type": "string",
+          "description": "How this memory was created (e.g., manual, voice, review)."
+        },
+        "importance": {
+          "type": "integer",
+          "description": "Priority weight from 1 to 5."
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": ["NORMAL", "SENSITIVE"],
+          "description": "Sensitivity classification."
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "True once explicitly approved by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "category",
+        "text",
+        "source",
+        "importance",
+        "sensitivity",
+        "approved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "Daily life task, goal, or reminder managed by Mr.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short task title."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional details."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PERSONAL", "WORK", "STUDY", "CONTENT"],
+          "description": "Life planning category."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Task urgency level."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "COMPLETED"],
+          "description": "Current completion status."
+        },
+        "dueLabel": {
+          "type": "string",
+          "description": "Human-readable due time or date label."
+        },
+        "reminderTimeMillis": {
+          "type": "integer",
+          "description": "Optional epoch millis for reminder notification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "priority",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationTurn": {
+      "title": "ConversationTurn",
+      "description": "Single message in the user's conversation history with Mr.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ASSISTANT", "SYSTEM"],
+          "description": "Sender role."
+        },
+        "displayText": {
+          "type": "string",
+          "description": "Text rendered on screen."
+        },
+        "speechText": {
+          "type": "string",
+          "description": "Optional speech-optimized TTS text."
+        },
+        "lang": {
+          "type": "string",
+          "description": "Language code (e.g., hi-IN, en-IN, hinglish)."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Active Mr assistant mode when turn occurred."
+        },
+        "sources": {
+          "type": "array",
+          "description": "Optional verified Google Search grounding source URLs (max 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "displayText",
+        "lang",
+        "mode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameSession": {
+      "title": "GameSession",
+      "description": "Gaming coach match log and tactical review for Free Fire MAX or other games.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "gameName": {
+          "type": "string",
+          "description": "Game title (e.g., Free Fire MAX, Ludo, Chess)."
+        },
+        "modeLabel": {
+          "type": "string",
+          "description": "Match type (e.g., Clash Squad, Battle Royale, Casual)."
+        },
+        "placement": {
+          "type": "integer",
+          "description": "User-confirmed placement rank."
+        },
+        "eliminations": {
+          "type": "integer",
+          "description": "User-confirmed eliminations count."
+        },
+        "notes": {
+          "type": "string",
+          "description": "User match notes or HUD observations."
+        },
+        "coachingSummary": {
+          "type": "string",
+          "description": "AI tactical feedback and practice drill."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "gameName",
+        "modeLabel",
+        "placement",
+        "eliminations",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AutomationWorkflow": {
+      "title": "AutomationWorkflow",
+      "description": "Visible, stoppable multi-step routine managed by Mr.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Workflow name."
+        },
+        "triggerLabel": {
+          "type": "string",
+          "description": "Manual or schedule trigger description."
+        },
+        "stepsSummary": {
+          "type": "string",
+          "description": "Registered tool steps description."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["IDLE", "RUNNING", "PAUSED", "INTERRUPTED", "COMPLETED"],
+          "description": "Execution state."
+        },
+        "repeatIntervalSec": {
+          "type": "integer",
+          "description": "Optional repeat interval in seconds (0 = one-shot)."
+        },
+        "maxIterations": {
+          "type": "integer",
+          "description": "Hard iteration cap (1 to 100)."
+        },
+        "completedIterations": {
+          "type": "integer",
+          "description": "Completed iteration count."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "triggerLabel",
+        "stepsSummary",
+        "status",
+        "repeatIntervalSec",
+        "maxIterations",
+        "completedIterations",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner profile and assistant configuration."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User-approved long-term memory items."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "Daily life tasks and reminders."
+    },
+    "/users/{userId}/conversations/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationTurn" },
+      "description": "Synced conversation history."
+    },
+    "/users/{userId}/gameSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GameSession" },
+      "description": "Gaming coach match logs and improvement notes."
+    },
+    "/users/{userId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/AutomationWorkflow" },
+      "description": "User-defined safe automation routines."
+    }
+  }
+}

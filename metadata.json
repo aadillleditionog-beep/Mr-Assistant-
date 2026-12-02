@@ -1,0 +1,6 @@
+{
+  "name": "Mr",
+  "description": "Voice-first native Android AI assistant for Hindi, English, and Hinglish with real-time audio visualization, Gemini intelligence, Google Search grounding, camera and screen analysis, memory, daily life management, and gaming coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
